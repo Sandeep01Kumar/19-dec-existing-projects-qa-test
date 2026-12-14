@@ -1,14 +1,12 @@
-const http = require('http');
+const app = require('express')();
 
 const hostname = '127.0.0.1';
 const port = 3000;
 
-const server = http.createServer((req, res) => {
-  res.statusCode = 200;
-  res.setHeader('Content-Type', 'text/plain');
-  res.end('Hello, World!\n');
-});
+// res.setHeader sends exactly 'text/plain'; res.set would append '; charset=utf-8'.
+app.get('/', (req, res) => res.setHeader('Content-Type', 'text/plain').end('Hello, World!\n'));
+app.get('/good-evening', (req, res) => res.setHeader('Content-Type', 'text/plain').end('Good evening\n'));
 
-server.listen(port, hostname, () => {
+app.listen(port, hostname, () => {
   console.log(`Server running at http://${hostname}:${port}/`);
 });
