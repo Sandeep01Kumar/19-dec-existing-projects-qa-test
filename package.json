@@ -9,6 +9,6 @@
     "author": "hxu",
     "license": "MIT",
     "dependencies": {
-        "express": "^5.3.0"
+        "express": "^5.0.0"
     }
 }
